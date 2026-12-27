@@ -1,0 +1,258 @@
+/* AURUM IV — Golden IV Wax Seal Private Invitation Hero (CSP 'self' compliant) */
+.iv-hero-motto {
+  font-family: Georgia, "Songti SC", "PingFang SC", serif;
+  font-style: italic;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  letter-spacing: 0.08em;
+  color: #d7ba7d;
+  margin: 0.45rem 0 1rem;
+}
+
+:root[data-theme="light"] .iv-hero-motto {
+  color: #7c5b24;
+}
+
+.iv-invitation-stage {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 1.5rem auto 1.25rem;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(215, 186, 125, 0.44);
+  background: #060608;
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.58), 0 0 42px rgba(201, 168, 106, 0.14);
+  aspect-ratio: 3 / 2;
+}
+
+.iv-invitation-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+}
+
+.iv-invitation-stage:hover .iv-invitation-photo {
+  transform: scale(1.025);
+}
+
+.iv-invitation-stage.is-unsealed .iv-invitation-photo {
+  transform: scale(1.06);
+  filter: brightness(0.28) blur(4px);
+}
+
+.iv-invitation-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 58% 52%, transparent 24%, rgba(5, 5, 7, 0.64) 100%);
+  pointer-events: none;
+}
+
+.iv-invitation-topbar {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 3;
+}
+
+.iv-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e8cfa0;
+  background: rgba(8, 8, 10, 0.66);
+  border: 1px solid rgba(215, 186, 125, 0.38);
+  padding: 6px 12px;
+  border-radius: 999px;
+  backdrop-filter: blur(12px);
+}
+
+.iv-tip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: rgba(245, 241, 232, 0.86);
+  background: rgba(8, 8, 10, 0.56);
+  padding: 6px 12px;
+  border-radius: 999px;
+  backdrop-filter: blur(12px);
+}
+
+.iv-wax-hotspot {
+  position: absolute;
+  left: 58.2%;
+  top: 52.5%;
+  transform: translate(-50%, -50%);
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  border: 0;
+  background: radial-gradient(circle, rgba(232, 207, 160, 0.16), transparent 68%);
+  cursor: pointer;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  transition: transform 0.25s ease, opacity 0.4s ease;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.iv-wax-hotspot:hover {
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+.iv-wax-hotspot.is-holding {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+.iv-invitation-stage.is-unsealed .iv-wax-hotspot {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.iv-wax-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.iv-wax-ring-track {
+  fill: none;
+  stroke: rgba(232, 207, 160, 0.34);
+  stroke-width: 2;
+}
+
+.iv-wax-ring-fill {
+  fill: none;
+  stroke: #f3dba7;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-dasharray: 389.56;
+  stroke-dashoffset: 389.56;
+  filter: drop-shadow(0 0 8px rgba(232, 207, 160, 0.9));
+}
+
+.iv-wax-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #f3dba7;
+  background: rgba(8, 8, 10, 0.76);
+  border: 1px solid rgba(215, 186, 125, 0.44);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.iv-letter-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iv-invitation-stage.is-unsealed .iv-letter-sheet {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.iv-letter-card {
+  max-width: 440px;
+  width: 100%;
+  background: linear-gradient(160deg, rgba(20, 18, 16, 0.95), rgba(10, 10, 12, 0.97));
+  border: 1px solid rgba(232, 207, 160, 0.5);
+  border-radius: 20px;
+  padding: 24px 22px;
+  text-align: center;
+  color: #f5f1e8;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+.iv-letter-medallion {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  border: 1px solid #e8cfa0;
+  background: radial-gradient(circle at 30% 30%, rgba(232, 207, 160, 0.28), rgba(164, 128, 68, 0.08));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e8cfa0;
+  letter-spacing: 0.1em;
+}
+
+.iv-letter-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  color: #c9a86a;
+  margin: 0 0 6px;
+}
+
+.iv-letter-quote {
+  font-family: Georgia, "Songti SC", serif;
+  font-style: italic;
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: #f5f1e8;
+  margin: 10px 0 12px;
+}
+
+.iv-letter-motto {
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  color: #e8cfa0;
+  margin: 0 0 16px;
+}
+
+.iv-letter-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.iv-reseal-btn {
+  background: transparent;
+  color: #e8cfa0;
+  border: 1px solid rgba(215, 186, 125, 0.42);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.iv-reseal-btn:hover {
+  border-color: #f3dba7;
+  background: rgba(215, 186, 125, 0.12);
+}
+
+@media (max-width: 720px) {
+  .iv-wax-hotspot { width: 106px; height: 106px; }
+  .iv-tip { display: none; }
+  .iv-letter-card { padding: 18px 16px; }
+  .iv-letter-quote { font-size: 14.5px; }
+}
