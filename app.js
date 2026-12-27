@@ -44,6 +44,52 @@
     let rafId = null;
     let startTs = 0;
     let unsealed = false;
+    let audioCtx = null;
+
+    function ensureAudio() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (_) { return null; }
+    }
+
+    function playUnsealSound() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime, sr = ctx.sampleRate;
+      const crackLen = Math.floor(sr * 0.24);
+      const crackBuf = ctx.createBuffer(1, crackLen, sr);
+      const cd = crackBuf.getChannelData(0);
+      let prev = 0;
+      for (let i = 0; i < crackLen; i++) {
+        const t = i / sr, raw = Math.random() * 2 - 1, hp = raw - 0.82 * prev;
+        prev = raw;
+        const e1 = Math.exp(-t * 46), e2 = t > 0.048 ? Math.exp(-(t - 0.048) * 62) * 0.72 : 0;
+        const ring = Math.sin(2 * Math.PI * 2480 * t) * Math.exp(-t * 38) * 0.26 + Math.sin(2 * Math.PI * 4120 * t) * Math.exp(-t * 54) * 0.16;
+        cd[i] = Math.max(-0.95, Math.min(0.95, hp * (e1 * 0.76 + e2 * 0.62) + ring));
+      }
+      const s1 = ctx.createBufferSource(); s1.buffer = crackBuf;
+      const g1 = ctx.createGain(); g1.gain.setValueAtTime(0.65, now);
+      s1.connect(g1).connect(ctx.destination); s1.start(now);
+
+      const paperLen = Math.floor(sr * 0.68);
+      const paperBuf = ctx.createBuffer(1, paperLen, sr);
+      const pd = paperBuf.getChannelData(0);
+      let lp = 0, lp2 = 0;
+      for (let j = 0; j < paperLen; j++) {
+        const tj = j / sr, r = Math.random() * 2 - 1;
+        lp += 0.16 * (r - lp); lp2 += 0.05 * (lp - lp2);
+        const att = Math.min(1, tj / 0.11), dec = Math.exp(-Math.max(0, tj - 0.14) * 5.2);
+        const sh = tj > 0.18 ? Math.min(1, (tj - 0.18) / 0.09) * Math.exp(-(tj - 0.18) * 4.8) : 0;
+        pd[j] = Math.max(-0.92, Math.min(0.92, (lp - lp2) * att * dec * 1.45 + (Math.sin(2 * Math.PI * 587.33 * tj) * 0.11 + Math.sin(2 * Math.PI * 880 * tj) * 0.065) * sh));
+      }
+      const s2 = ctx.createBufferSource(); s2.buffer = paperBuf;
+      const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.62, now + 0.13);
+      s2.connect(g2).connect(ctx.destination); s2.start(now + 0.13);
+    }
 
     function setProgress(p) {
       const clamped = Math.max(0, Math.min(1, p));
@@ -56,6 +102,7 @@
       setProgress(1);
       frame.classList.add('unsealed');
       if (letterEl) letterEl.setAttribute('aria-hidden', 'false');
+      playUnsealSound();
       if (navigator.vibrate) navigator.vibrate([22, 40, 14]);
     }
 
@@ -76,6 +123,7 @@
     function startHold(e) {
       if (unsealed) return;
       e.preventDefault();
+      ensureAudio();
       holdBtn.classList.add('holding');
       startTs = performance.now();
       if (navigator.vibrate) navigator.vibrate(10);
