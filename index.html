@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURUM IV — 只属于两个人的私密殿堂 | Private Sanctuary for Two</title>
-  <meta name="description" content="AURUM IV — 端到端加密一对一私密聊天、回忆画册、火漆书信与音视频通话。为 iPhone 与 Mac 打造的高定私密空间。" />
+  <title>AURUM IV — 茫茫人海，唯你一人 | Among Billions, One Connection</title>
+  <meta name="description" content="AURUM IV — Among billions, one connection. 茫茫人海，唯你一人。专为 iPhone、Apple Watch 与 Mac 打造的端到端加密一对一私密殿堂。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aurumiv.com/" />
+  <meta property="og:title" content="AURUM IV — Among billions, one connection." />
+  <meta property="og:description" content="茫茫人海，唯你一人。为两个人封存的端到端加密私密殿堂 · iPhone · Apple Watch · Mac。" />
+  <meta property="og:image" content="https://aurumiv.com/assets/aurum-iv-private-invitation.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AURUM IV — Among billions, one connection." />
+  <meta name="twitter:description" content="茫茫人海，唯你一人。黑金火漆私人邀请，一生仅绑定一人。" />
+  <meta name="twitter:image" content="https://aurumiv.com/assets/aurum-iv-private-invitation.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -34,18 +43,73 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero">
-      <p class="eyebrow" data-zh="端到端加密 · 仅限两人 · 零广告 · 零追踪" data-en="END-TO-END ENCRYPTED · STRICTLY FOR TWO · ZERO TRACKING">
-        端到端加密 · 仅限两人 · 零广告 · 零追踪
+      <p class="eyebrow" data-zh="PRIVATE INVITATION · 端到端加密 · 一生仅绑定一人" data-en="PRIVATE INVITATION · END-TO-END ENCRYPTED · ONE CONNECTION ONLY">
+        PRIVATE INVITATION · 端到端加密 · 一生仅绑定一人
       </p>
-      <h1 class="hero-title" data-zh="只属于两个人的<br/><span>私密典藏空间</span>" data-en="The Private Sanctuary<br/><span>Built Strictly for Two</span>">
-        只属于两个人的<br/><span>私密典藏空间</span>
+      <h1 class="hero-title" data-zh="茫茫人海，<br/><span>唯你一人。</span>" data-en="Among billions,<br/><span>one connection.</span>">
+        茫茫人海，<br/><span>唯你一人。</span>
       </h1>
-      <p class="hero-sub" data-zh="不妥协的美学，不妥协的隐私。集高定一对一密语、私人回忆画册、火漆有声书信与电影级加密通话于一体，专为 iPhone 与 Mac 精工雕琢。" data-en="Uncompromising craft meets zero-leak privacy. One-to-one encrypted chat, editorial memory archive, wax-sealed voice letters, and cinema-grade calls for iPhone and Mac.">
-        不妥协的美学，不妥协的隐私。集高定一对一密语、私人回忆画册、火漆有声书信与电影级加密通话于一体，专为 iPhone 与 Mac 精工雕琢。
+      <p class="hero-tagline-bilingual">Among billions, one connection. &nbsp;·&nbsp; 茫茫人海，唯你一人。</p>
+      <p class="hero-sub" data-zh="一封黑金火漆私人邀请，开启只属于两个人的私密典藏圣殿。集一对一端到端密语、腕上真实心跳共鸣、回忆画册、火漆有声书信与电影级加密通话于一体，原生横跨 iPhone、Apple Watch 与 Mac。" data-en="Sealed in obsidian and antique gold for two people alone. Native encrypted chat, real Apple Watch heartbeat haptics, editorial memories, wax-sealed voice letters, and cinema-grade calls across iPhone, Apple Watch, and Mac.">
+        一封黑金火漆私人邀请，开启只属于两个人的私密典藏圣殿。集一对一端到端密语、腕上真实心跳共鸣、回忆画册、火漆有声书信与电影级加密通话于一体，原生横跨 iPhone、Apple Watch 与 Mac。
       </p>
       <div class="hero-cta">
-        <a class="btn-gold" href="#platforms" data-zh="立即获取 iOS & macOS" data-en="Get iOS & macOS">立即获取 iOS &amp; macOS</a>
-        <a class="btn-ghost" href="#pillars" data-zh="探索核心体验" data-en="Explore Experience">探索核心体验</a>
+        <a class="btn-gold" href="#platforms" data-zh="进入 Apple 生态内测" data-en="Join Apple Beta">进入 Apple 生态内测</a>
+        <a class="btn-ghost" href="#pillars" data-zh="探索四大殿堂" data-en="Explore Sanctuary">探索四大殿堂</a>
+      </div>
+
+      <!-- Iconic Black-Gold IV Wax Seal Private Invitation Hero Stage -->
+      <div class="invitation-hero-stage reveal" id="invitationStage">
+        <div class="invitation-frame">
+          <img
+            class="invitation-photo"
+            src="assets/aurum-iv-private-invitation.jpg"
+            alt="AURUM IV Black-Gold Envelope with Golden IV Wax Seal"
+            width="1536"
+            height="1024"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <div class="invitation-vignette" aria-hidden="true"></div>
+          <div class="invitation-top-bar">
+            <span class="invite-pill">PRIVATE INVITATION · IV</span>
+            <span class="invite-status mono" id="inviteStatus" data-zh="长按金色 IV 火漆 · 体验启封仪式" data-en="HOLD GOLDEN IV WAX SEAL · PREVIEW UNSEAL">
+              长按金色 IV 火漆 · 体验启封仪式
+            </span>
+          </div>
+
+          <!-- Interactive Hold Hotspot aligned over the Golden IV Wax Medallion -->
+          <button
+            type="button"
+            class="wax-hold-hotspot"
+            id="waxHoldBtn"
+            aria-label="Hold golden IV wax seal to preview private invitation"
+          >
+            <svg class="wax-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+              <circle class="wax-ring-track" cx="70" cy="70" r="62" />
+              <circle class="wax-ring-fill" id="waxRingFill" cx="70" cy="70" r="62" />
+            </svg>
+            <span class="wax-hold-hint" data-zh="长按启封" data-en="HOLD">长按启封</span>
+          </button>
+
+          <!-- Unfolded Private Invitation Card Overlay -->
+          <div class="invitation-letter-overlay" id="invitationLetter" aria-hidden="true">
+            <div class="letter-inner">
+              <div class="letter-medallion">IV</div>
+              <p class="letter-kicker">PRIVATE INVITATION · 私人邀请函</p>
+              <h3 class="letter-sender" data-zh="来自你唯一的人" data-en="From Your Only One">来自你唯一的人</h3>
+              <div class="letter-rule"></div>
+              <blockquote class="letter-quote" data-zh="“愿这方黑金静谧之处，只安放你我两个人的朝夕与私语。”" data-en="“A quiet obsidian sanctuary sealed for the two of us alone.”">
+                “愿这方黑金静谧之处，只安放你我两个人的朝夕与私语。”
+              </blockquote>
+              <p class="letter-motto">Among billions, one connection. · 茫茫人海，唯你一人。</p>
+              <div class="letter-actions">
+                <a class="btn-gold btn-sm" href="#platforms" data-zh="接受邀请 · 开启圣殿" data-en="Accept · Enter Sanctuary">接受邀请 · 开启圣殿</a>
+                <button type="button" class="btn-ghost btn-sm" id="resealBtn" data-zh="重新封缄" data-en="Reseal">重新封缄</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Luxury Architectural Mockup Frame -->
@@ -53,15 +117,15 @@
         <div class="device-stage">
           <div class="device-header">
             <span class="dot-gold"></span>
-            <span class="mono">AURUM IV · VODOZEMAC E2EE · 4F9A-82C1</span>
-            <span class="badge-live" data-zh="已加密连接" data-en="SEALED">已加密连接</span>
+            <span class="mono">AURUM IV · VODOZEMAC E2EE · iOS · watchOS · macOS</span>
+            <span class="badge-live" data-zh="火漆已封缄" data-en="SEALED">火漆已封缄</span>
           </div>
           <div class="device-grid">
             <div class="preview-card">
               <span class="card-index">01</span>
-              <h3 data-zh="密语 · Chat 3.0" data-en="Chat 3.0">密语 · Chat 3.0</h3>
-              <p data-zh="右滑秒引 · 阅后即焚 · 原位编辑 · OpenVoice V2 个人音色克隆朗读 · 48 款原创矢量表情" data-en="Swipe-to-reply · Burn-after-reading · In-place edit · OpenVoice V2 personal voice cloning · 48 bespoke vector emojis">
-                右滑秒引 · 阅后即焚 · 原位编辑 · OpenVoice V2 个人音色克隆朗读 · 48 款原创矢量表情
+              <h3 data-zh="密语 · Chat 3.0 & 腕上心跳" data-en="Chat 3.0 & Watch Heartbeat">密语 · Chat 3.0 &amp; 腕上心跳</h3>
+              <p data-zh="右滑秒引 · 阅后即焚 · OpenVoice V2 个人音色克隆 · Apple Watch 真实心率 Lub-Dub 触感同频" data-en="Swipe-to-reply · Burn-after-reading · OpenVoice V2 personal voice · Real Apple Watch BPM Lub-Dub heartbeat haptics">
+                右滑秒引 · 阅后即焚 · OpenVoice V2 个人音色克隆 · Apple Watch 真实心率 Lub-Dub 触感同频
               </p>
             </div>
             <div class="preview-card">
@@ -73,16 +137,16 @@
             </div>
             <div class="preview-card">
               <span class="card-index">03</span>
-              <h3 data-zh="书信 · 配乐信笺 2.0" data-en="Letters · Soundtrack 2.0">书信 · 配乐信笺 2.0</h3>
-              <p data-zh="四款手工信纸 · 四色立体火漆拆信仪式 · 拆封瞬间自动渐入伴奏 · 拍立得照片与时间胶囊" data-en="4 handmade papers · 4 wax seal colors · Auto fade-in BGM on unseal · Polaroid & time capsules">
-                四款手工信纸 · 四色立体火漆拆信仪式 · 拆封瞬间自动渐入伴奏 · 拍立得照片与时间胶囊
+              <h3 data-zh="书信 · 鎏金火漆 2.0" data-en="Letters · Golden Wax Seal 2.0">书信 · 鎏金火漆 2.0</h3>
+              <p data-zh="首次绑定黑金私人邀请函 · 旋转手表数码表冠拆 Carta IV 火漆信封 · 拆封瞬间自动渐入伴奏 · 时间胶囊" data-en="First-binding Private Invitation ritual · Digital Crown Carta IV unsealing on Watch · Auto fade-in BGM · Time capsules">
+                首次绑定黑金私人邀请函 · 旋转手表数码表冠拆 Carta IV 火漆信封 · 拆封瞬间自动渐入伴奏 · 时间胶囊
               </p>
             </div>
             <div class="preview-card">
               <span class="card-index">04</span>
               <h3 data-zh="通话 · 私密放映 2.0" data-en="Call · Watch Together 2.0">通话 · 私密放映 2.0</h3>
-              <p data-zh="黑金悬浮画中画 · 电影票根一键私密放映 · 电影级暖光滤镜 · 零通话记录泄露 CallKit" data-en="Floating PiP · 1-tap Watch Together screening · Cinema warm filter · Zero-trace private CallKit">
-                黑金悬浮画中画 · 电影票根一键私密放映 · 电影级暖光滤镜 · 零通话记录泄露 CallKit
+              <p data-zh="黑金悬浮画中画 · 电影票根一键私密放映 · 腕上同步遥控与心动瞬间标记 · 零留痕 CallKit" data-en="Floating PiP · 1-tap Watch Together screening · Wrist playback remote & Spark marker · Zero-trace private CallKit">
+                黑金悬浮画中画 · 电影票根一键私密放映 · 腕上同步遥控与心动瞬间标记 · 零留痕 CallKit
               </p>
             </div>
           </div>
@@ -177,17 +241,25 @@
     <!-- Platforms -->
     <section id="platforms" class="section">
       <div class="section-head reveal">
-        <p class="eyebrow" data-zh="双端巅峰协同" data-en="APPLE ECOSYSTEM">双端巅峰协同</p>
-        <h2 data-zh="iPhone 与 Mac，原生一体" data-en="Native on iPhone & Mac">iPhone 与 Mac，原生一体</h2>
+        <p class="eyebrow" data-zh="全生态巅峰协同" data-en="APPLE ECOSYSTEM">全生态巅峰协同</p>
+        <h2 data-zh="iPhone · Apple Watch · Mac，原生一体" data-en="Native on iPhone, Apple Watch & Mac">iPhone · Apple Watch · Mac，原生一体</h2>
       </div>
-      <div class="platform-cards reveal">
+      <div class="platform-cards platform-cards--trio reveal">
         <div class="platform-card">
-          <span class="platform-tag">iOS 17+</span>
+          <span class="platform-tag">iOS 16+ · TestFlight</span>
           <h3>AURUM IV for iPhone</h3>
-          <p data-zh="100% SwiftUI + Metal / Core ML 原生构建，全面适配 iPhone 17 Pro 灵动体验与 OpenVoice V2 神经网络加速。" data-en="100% native SwiftUI + Core ML crafted for iPhone with hardware-accelerated OpenVoice V2 and Face ID.">
-            100% SwiftUI + Metal / Core ML 原生构建，全面适配 iPhone 17 Pro 灵动体验与 OpenVoice V2 神经网络加速。
+          <p data-zh="100% SwiftUI + CoreHaptics + Core ML 原生构建，首创黑金火漆私人邀请拆封仪式、灵动岛同频与 OpenVoice V2 个人音色克隆。" data-en="100% native SwiftUI + CoreHaptics + Core ML featuring the golden IV wax-seal Private Invitation ritual, Live Activities, and OpenVoice V2.">
+            100% SwiftUI + CoreHaptics + Core ML 原生构建，首创黑金火漆私人邀请拆封仪式、灵动岛同频与 OpenVoice V2 个人音色克隆。
           </p>
-          <span class="version-line">Build 0.10.4 · arm64 Native</span>
+          <span class="version-line">Build 0.10.5 · Official TestFlight Beta</span>
+        </div>
+        <div class="platform-card">
+          <span class="platform-tag">watchOS 10+ · Independent</span>
+          <h3>AURUM IV for Apple Watch</h3>
+          <p data-zh="纯黑 OLED 制表美学：HealthKit 真实心率 Taptic 双拍共鸣、5 款表盘复杂功能、数码表冠拆封 Carta IV 火漆信封，支持无手机独立蜂窝 E2EE 直连。" data-en="Pure-black OLED horology: real HealthKit BPM Taptic Lub-Dub resonance, 5 watch complications, Digital Crown Carta IV unsealing, and standalone cellular E2EE.">
+            纯黑 OLED 制表美学：HealthKit 真实心率 Taptic 双拍共鸣、5 款表盘复杂功能、数码表冠拆封 Carta IV 火漆信封，支持无手机独立蜂窝 E2EE 直连。
+          </p>
+          <span class="version-line">arm64 + arm64_32 · Bundled with iOS TestFlight</span>
         </div>
         <div class="platform-card">
           <span class="platform-tag">macOS 13+</span>
